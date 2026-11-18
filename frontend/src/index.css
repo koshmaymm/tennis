@@ -1,0 +1,7 @@
+@import './reset.css';
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1f2328;
+}

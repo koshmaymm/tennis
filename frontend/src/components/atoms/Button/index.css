@@ -1,0 +1,17 @@
+.button {
+  min-width: 36px;
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.button:hover {
+  background: #f1f5f9;
+}
+
+.button:disabled {
+  color: #94a3b8;
+  background: #fff;
+  cursor: default;
+}

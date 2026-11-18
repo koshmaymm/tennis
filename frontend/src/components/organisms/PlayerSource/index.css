@@ -1,0 +1,10 @@
+.player-source {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.player-source__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}

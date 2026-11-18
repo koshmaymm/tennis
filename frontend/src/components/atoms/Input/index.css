@@ -1,0 +1,12 @@
+.input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.input:focus {
+  border-color: #3b82f6;
+  outline: none;
+}
