@@ -2,52 +2,81 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-surface-muted);
+  transition: background 0.15s;
+}
+
+.player-card:last-child {
+  border-bottom: none;
+}
+
+.player-card:hover {
+  background: var(--color-surface-subtle);
 }
 
 .player-card__photo {
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   object-fit: cover;
   object-position: top;
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3px var(--color-border);
 }
 
 .player-card__photo--empty {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #64748b;
+  color: var(--color-text-secondary);
+  font-size: 14px;
   font-weight: 600;
-  background: #e2e8f0;
+  background: linear-gradient(135deg, var(--color-border), var(--color-border-strong));
 }
 
 .player-card__info {
   display: flex;
   flex: 1;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
 .player-card__name {
-  color: #1f2328;
+  overflow: hidden;
+  color: var(--color-text-strong);
   font-weight: 600;
-  text-decoration: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .player-card__name:hover {
+  color: var(--color-primary-dark);
   text-decoration: underline;
 }
 
 .player-card__details {
-  color: #64748b;
-  font-size: 14px;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .player-card__rating {
-  font-size: 18px;
-  font-weight: 600;
+  flex-shrink: 0;
+  min-width: 56px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  color: var(--color-primary-darker);
+  font-size: 15px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: var(--color-primary-soft);
+}
+
+.player-card--disabled {
+  opacity: 0.5;
 }

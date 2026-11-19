@@ -1,14 +1,14 @@
 .nav-link {
   padding: 6px 10px;
-  border-radius: 4px;
-  color: #475569;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
 }
 
 .nav-link:hover {
-  background: #f1f5f9;
+  background: var(--color-surface-muted);
 }
 
 .nav-link--active {
-  color: #1d4ed8;
+  color: var(--color-primary-dark);
   font-weight: 600;
 }

@@ -1,10 +1,10 @@
 .header {
-  border-bottom: 1px solid #e2e8f0;
-  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 .header__inner {
-  max-width: 640px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 12px 16px;
 }

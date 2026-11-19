@@ -1,4 +1,6 @@
 .player-search-form {
-  display: flex;
-  gap: 8px;
+    display: flex;
+    gap: 8px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
 }

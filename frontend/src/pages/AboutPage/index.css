@@ -1,5 +1,5 @@
 .about-page {
-  max-width: 640px;
+  max-width: var(--page-width);
   margin: 48px auto;
   padding: 0 16px;
 }

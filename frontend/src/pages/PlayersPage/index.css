@@ -1,5 +1,5 @@
 .players-page {
-  max-width: 1100px;
-  margin: 48px auto;
-  padding: 0 16px;
+    max-width: var(--page-width-wide);
+    margin: 12px auto;
+    padding: 0 16px;
 }

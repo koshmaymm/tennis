@@ -5,3 +5,4 @@ export { requestId } from "./requestId.js";
 export { requestLogger } from "./requestLogger.js";
 export { validateName } from "./validateName.js";
 export { validatePlayerSearch } from "./validatePlayerSearch.js";
+export { validateTournamentPlayer } from "./validateTournamentPlayer.js";

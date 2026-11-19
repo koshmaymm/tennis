@@ -11,5 +11,5 @@
 }
 
 .todo-list__count {
-  color: #64748b;
+  color: var(--color-text-muted);
 }

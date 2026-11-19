@@ -4,7 +4,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 6px 0;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .todo-item__label {
@@ -17,12 +17,12 @@
 .todo-item__checkbox {
   width: 16px;
   height: 16px;
-  border: 1px solid #94a3b8;
+  border: 1px solid var(--color-text-faint);
   border-radius: 3px;
   appearance: auto;
 }
 
 .todo-item__text--done {
-  color: #94a3b8;
+  color: var(--color-text-faint);
   text-decoration: line-through;
 }

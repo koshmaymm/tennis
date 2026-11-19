@@ -6,14 +6,21 @@ type TPlayerListProps = {
   players: TPlayer[];
   page: number;
   totalPages: number;
+  addedUrls: string[];
+  onAdd: (player: TPlayer) => void;
   onPageChange: (page: number) => void;
 };
 
-const PlayerList = ({ players, page, totalPages, onPageChange }: TPlayerListProps) => (
+const PlayerList = ({ players, page, totalPages, addedUrls, onAdd, onPageChange }: TPlayerListProps) => (
   <section className="player-list">
     <ul className="player-list__items">
       {players.map((player) => (
-        <PlayerCard key={player.id} player={player} />
+        <PlayerCard
+          key={player.id}
+          player={player}
+          added={addedUrls.includes(player.url)}
+          onAdd={onAdd}
+        />
       ))}
     </ul>
     {totalPages > 1 && (

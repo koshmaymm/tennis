@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import Button from 'atoms/Button';
 import './index.css';
 
 export type TPlayer = {
@@ -13,7 +15,12 @@ export type TPlayer = {
   efficiency: number | null;
 };
 
-type TPlayerCardProps = { player: TPlayer };
+type TPlayerCardProps = {
+  player: TPlayer;
+  added?: boolean;
+  onAdd?: (player: TPlayer) => void;
+  onRemove?: (player: TPlayer) => void;
+};
 
 const initials = (name: string) =>
   name
@@ -22,7 +29,8 @@ const initials = (name: string) =>
     .map((part) => part[0])
     .join('');
 
-const PlayerCard = ({ player }: TPlayerCardProps) => {
+const PlayerCard = ({ player, added = false, onAdd, onRemove }: TPlayerCardProps) => {
+  const [photoFailed, setPhotoFailed] = useState(false);
   const details = [
     player.city,
     player.age !== null && `${player.age} y.o.`,
@@ -31,9 +39,15 @@ const PlayerCard = ({ player }: TPlayerCardProps) => {
   ].filter(Boolean);
 
   return (
-    <li className="player-card">
-      {player.photo ? (
-        <img className="player-card__photo" src={player.photo} alt="" loading="lazy" />
+    <li className={added ? 'player-card player-card--disabled' : 'player-card'}>
+      {player.photo && !photoFailed ? (
+        <img
+          className="player-card__photo"
+          src={player.photo}
+          alt=""
+          loading="lazy"
+          onError={() => setPhotoFailed(true)}
+        />
       ) : (
         <span className="player-card__photo player-card__photo--empty">{initials(player.name)}</span>
       )}
@@ -44,6 +58,20 @@ const PlayerCard = ({ player }: TPlayerCardProps) => {
         <span className="player-card__details">{details.join(' · ')}</span>
       </div>
       <span className="player-card__rating">{player.rating ?? '—'}</span>
+      {onAdd && (
+        <Button
+          title={added ? 'Already in the tournament' : 'Add to the tournament'}
+          disabled={added}
+          onClick={() => onAdd(player)}
+        >
+          {added ? 'Added' : 'Add'}
+        </Button>
+      )}
+      {onRemove && (
+        <Button title="Remove from the tournament" onClick={() => onRemove(player)}>
+          Remove
+        </Button>
+      )}
     </li>
   );
 };

@@ -20,8 +20,10 @@ const PlayerSearchForm = ({ initialSearch, onSearch }: TPlayerSearchFormProps) =
 
   return (
     <form className="player-search-form" onSubmit={handleSubmit}>
-      <Input value={text} onChange={setText} placeholder="Player surname, e.g. Kiianov" />
-      <Button type="submit">Search</Button>
+      <Input value={text} onChange={setText} placeholder="Player surname, e.g. Kiianov or Кіянов" size="large" />
+      <Button type="submit" variant="primary">
+        Search
+      </Button>
     </form>
   );
 };
