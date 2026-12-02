@@ -1,5 +1,5 @@
 import { use } from 'react';
-import { apiGet } from '../../../api';
+import { apiGet } from 'api';
 import Title from 'atoms/Title';
 import Message from 'atoms/Message';
 import Counter from 'molecules/Counter';

@@ -15,7 +15,8 @@
       "organisms/*": ["./src/components/organisms/*"],
       "pages/*": ["./src/components/pages/*"],
       "routes/*": ["./src/pages/*"],
-      "store": ["./src/store"]
+      "store": ["./src/store"],
+      "api": ["./src/api.ts"]
     }
   },
   "include": ["src", "vite.config.ts", "eslint.config.ts"]

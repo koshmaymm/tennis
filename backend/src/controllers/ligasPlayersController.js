@@ -1,5 +1,9 @@
 import { LIGAS_URL, LIGAS_RANKING_PATH } from "../constants/urls.js";
-import { PLAYERS_PAGE_SIZE, LIGAS_CACHE_TTL_MS } from "../constants/limits.js";
+import {
+    PLAYERS_PAGE_SIZE,
+    LIGAS_CACHE_TTL_MS,
+    FETCH_TIMEOUT_MS,
+} from "../constants/limits.js";
 import { CYRILLIC_TO_LATIN } from "../constants/transliteration.js";
 
 // ligas.io returns the whole ranking (~3000 players) in one response,
@@ -30,7 +34,7 @@ const toPlayer = (item) => {
     const sex = field("sex");
 
     return {
-        id: item.userId,
+        id: String(item.userId),
         name: item.userName.replace(/ +/g, " ").trim(),
         url: `${LIGAS_URL}${LIGAS_RANKING_PATH}/participant/${item.userId}`,
         photo: null,
@@ -54,16 +58,28 @@ const loadRanking = async () => {
         LIGAS_URL,
     );
 
-    const response = await fetch(url, {
-        headers: { "User-Agent": "Mozilla/5.0" },
-        signal: AbortSignal.timeout(10000),
-    });
+    let response;
+    try {
+        response = await fetch(url, {
+            headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en" },
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        });
+    } catch {
+        throw new Error("ligas.io is unreachable");
+    }
 
     if (!response.ok) {
         throw new Error(`ligas.io responded with ${response.status}`);
     }
 
-    const players = (await response.json())
+    let items;
+    try {
+        items = await response.json();
+    } catch {
+        throw new Error("ligas.io returned an invalid response");
+    }
+
+    const players = items
         .filter((item) => item.userId && item.userName)
         .map((item) => ({ key: fold(item.userName), player: toPlayer(item) }));
 
@@ -78,11 +94,7 @@ export const getLigasPlayers = async (req, res) => {
     try {
         ranking = await loadRanking();
     } catch (error) {
-        res.status(502).json({
-            error: error.message.startsWith("ligas.io")
-                ? error.message
-                : "ligas.io is unreachable",
-        });
+        res.status(502).json({ error: error.message });
         return;
     }
 

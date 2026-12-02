@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { apiDelete, apiGet, apiPost } from '../../../api';
+import { apiDelete, apiGet, apiPost } from 'api';
 import Title from 'atoms/Title';
 import Message from 'atoms/Message';
 import type { TPlayer } from 'molecules/PlayerCard';

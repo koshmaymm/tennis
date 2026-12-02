@@ -9,6 +9,7 @@ export default defineConfig({
       { find: /^(atoms|molecules|organisms|pages)\//, replacement: '/src/components/$1/' },
       { find: /^routes\//, replacement: '/src/pages/' },
       { find: /^store$/, replacement: '/src/store' },
+      { find: /^api$/, replacement: '/src/api.ts' },
     ],
   },
   server: {

@@ -3,7 +3,7 @@
 - `frontend/`: React + TypeScript (Vite), Zustand for client state. Run `npm run lint` and `npm run typecheck` in `frontend/` after changes.
 - `backend/`: Express, plain JavaScript ES modules, mounted at `/api/v1`.
 
-Detailed conventions live in project skills under `.claude/skills/`. Load the matching skill before editing that area:
+Short always-on rules live in `.claude/rules/` (path-scoped ones load automatically for matching files). Detailed conventions live in project skills under `.claude/skills/`. Load the matching skill before editing that area:
 
 | Skill | Covers |
 |---|---|

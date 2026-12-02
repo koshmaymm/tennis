@@ -1,6 +1,10 @@
 import * as cheerio from "cheerio";
 import { TTW_RATING_URL } from "../constants/urls.js";
-import { PLAYERS_PAGE_SIZE, TTW_PAGE_SIZE } from "../constants/limits.js";
+import {
+    PLAYERS_PAGE_SIZE,
+    TTW_PAGE_SIZE,
+    FETCH_TIMEOUT_MS,
+} from "../constants/limits.js";
 
 const toNumber = (text) => {
     const number = parseFloat(text);
@@ -51,7 +55,7 @@ const fetchPage = async (search, page) => {
     try {
         response = await fetch(url, {
             headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en" },
-            signal: AbortSignal.timeout(10000),
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         });
     } catch {
         throw new Error("ttwrating.com is unreachable");

@@ -50,6 +50,7 @@ UI is split into atomic design levels. Each level may import only from the level
   | `pages/*` | `frontend/src/components/pages/*` |
   | `routes/*` | `frontend/src/pages/*` |
   | `store` | `frontend/src/store` (its `index.ts`) |
+  | `api` | `frontend/src/api.ts` |
 
 - `pages/` means content pages in `components/pages/`; `routes/` means the route entry folders in `src/pages/`.
 - Aliases are defined twice and must stay in sync: `paths` in `frontend/tsconfig.json` (for TypeScript) and `resolve.alias` in `frontend/vite.config.ts` (for the bundler).

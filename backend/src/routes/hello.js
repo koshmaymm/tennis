@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { getHello } from "../controllers/index.js";
-import { validateName } from '../middlewares/index.js';
+import { validateName } from "../middlewares/index.js";
 
 const router = Router();
 
